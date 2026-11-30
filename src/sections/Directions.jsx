@@ -8,7 +8,11 @@ const ease=[.2,.7,.1,1];
 
 export default function Directions(){
   const [a,setA]=useState(null),[last,setLast]=useState(0),[category,setCategory]=useState('Barchasi'),box=useRef(null),tm=useRef(null);
-  const visibleDirections=category==='Barchasi'?directions:directions.filter(item=>item.category===category);
+  const limitedDirections = directions.slice(0, 7);
+
+  const visibleDirections = category === 'Barchasi'
+  ? limitedDirections
+  : limitedDirections.filter(item => item.category === category);
   const categories=['Barchasi',...new Set(directions.map(item=>item.category))];
   const mx=useMotionValue(0),my=useMotionValue(0),rot=useMotionValue(0);
   const sx=useSpring(mx,{stiffness:150,damping:20}),sy=useSpring(my,{stiffness:150,damping:20}),sr=useSpring(rot,{stiffness:120,damping:12});
