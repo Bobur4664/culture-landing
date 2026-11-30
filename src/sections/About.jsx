@@ -180,7 +180,7 @@ export default function About(){
     <CulturalImpact />
 
     {/* ===== 2. STICKY MADANIY SAYOHAT: scroll davrlarni almashtiradi ===== */}
-    <div ref={wrap} className="about-story light-dark-section relative lg:h-[520svh]">
+    <div ref={wrap} className="about-story light-dark-section relative lg:h-[320svh]">
       <div className="relative min-h-[100svh] lg:sticky lg:top-0 lg:h-[100svh] lg:min-h-0 lg:overflow-hidden">
         <AnimatePresence>
           <motion.div key={a} initial={{opacity:0}} animate={{opacity:.2}} exit={{opacity:0}} transition={{duration:1}} className="absolute inset-0 scale-125 bg-cover bg-center blur-2xl" style={{backgroundImage:`url('${x.image}')`}}/>
